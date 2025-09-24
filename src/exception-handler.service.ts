@@ -1,28 +1,21 @@
 import { Injectable, Logger } from '@nestjs/common'
 import { OnEvent } from '@nestjs/event-emitter'
-import { HTTP_EXCEPTION_EVENT } from './exception-handler/constants'
-import { HttpExceptionPayload } from './exception-handler/types/http-exception-payload.type'
+import { HTTP_EXCEPTION_EVENT, UNHANDLED_EXCEPTION_EVENT } from './constants'
+import { ExceptionEventPayload } from './types/exception-event-payload.type'
 
 @Injectable()
 export class ExceptionHandlerService {
   private readonly logger: Logger = new Logger(ExceptionHandlerService.name)
 
   @OnEvent(HTTP_EXCEPTION_EVENT)
-  handleHttpExceptionEvent(payload: HttpExceptionPayload) {
+  handleHttpExceptionEvent(payload: ExceptionEventPayload) {
     const { exception } = payload
-    switch (exception.getStatus()) {
-      case 400:
-      case 401:
-      case 403:
-        this.logger.warn(exception)
-        return
+    this.logger.warn(exception)
+  }
 
-      case 500:
-      case 501:
-      case 502:
-      case 503:
-      case 504:
-        this.logger.error(exception)
-    }
+  @OnEvent(UNHANDLED_EXCEPTION_EVENT)
+  handleUnhandledExceptionEvent(payload: ExceptionEventPayload) {
+    const { exception } = payload
+    this.logger.error(exception)
   }
 }
