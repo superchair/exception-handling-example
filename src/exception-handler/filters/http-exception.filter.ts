@@ -1,12 +1,8 @@
-import {
-  ArgumentsHost,
-  Catch,
-  ExceptionFilter,
-  HttpException,
-} from '@nestjs/common'
+import { ArgumentsHost, Catch, ExceptionFilter } from '@nestjs/common'
 import { HttpAdapterHost } from '@nestjs/core'
 import { EventEmitter2 } from '@nestjs/event-emitter'
 import { HTTP_EXCEPTION_EVENT } from '../constants'
+import { HttpException } from '../exceptions/http.exception'
 
 @Catch(HttpException)
 export class HttpExceptionFilter implements ExceptionFilter {

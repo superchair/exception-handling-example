@@ -1,5 +1,6 @@
-import { BadRequestException, Controller, Get } from '@nestjs/common'
+import { Controller, Get } from '@nestjs/common'
 import { AppService } from './app.service'
+import { Http400Exception } from './exception-handler/exceptions/http-400.exception'
 
 @Controller()
 export class AppController {
@@ -15,10 +16,8 @@ export class AppController {
   getHandled(): void {
     try {
       this.appService.getError()
-    } catch (error: unknown) {
-      throw new BadRequestException(error, {
-        cause: error,
-      })
+    } catch (error: any) {
+      throw new Http400Exception(error)
     }
   }
 }
