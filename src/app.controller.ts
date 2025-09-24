@@ -1,5 +1,6 @@
-import { Controller, Get } from '@nestjs/common'
+import { Controller, Get, UseFilters } from '@nestjs/common'
 import { AppService } from './app.service'
+import { NotFoundExceptionFilter } from './filters/not-found.filter'
 
 @Controller()
 export class AppController {
@@ -12,6 +13,7 @@ export class AppController {
   }
 
   @Get('handled')
+  @UseFilters(NotFoundExceptionFilter)
   getHandled(): void {
     // NOTE that we do NOT try/catch here - we let the filter handle it all
     this.appService.getNotFoundError()
